@@ -1,0 +1,14 @@
+bin/
+obj/
+build/
+*.o
+*.exe
+*.depend
+*.layout
+*.tmp
+
+# runtime data (contains patient information)
+*.csv
+bill.txt
+cabin_bill.txt
+Patients/

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="MedFiles" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/MedFiles" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="." />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-g" />
+				</Compiler>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/MedFiles" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="." />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+			<Add directory="third_party" />
+		</Compiler>
+		<Unit filename="src/ambulance.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/appointments.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/auth.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/billing.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/main.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/menus.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/notes.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/patients.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/staff.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/storage.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/ui.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="third_party/pdfgen.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="third_party/sha256.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/ambulance.h" />
+		<Unit filename="src/appointments.h" />
+		<Unit filename="src/auth.h" />
+		<Unit filename="src/billing.h" />
+		<Unit filename="src/menus.h" />
+		<Unit filename="src/notes.h" />
+		<Unit filename="src/patients.h" />
+		<Unit filename="src/staff.h" />
+		<Unit filename="src/storage.h" />
+		<Unit filename="src/ui.h" />
+		<Unit filename="third_party/pdfgen.h" />
+		<Unit filename="third_party/sha256.h" />
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>
