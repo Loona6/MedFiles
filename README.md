@@ -24,56 +24,71 @@
 
 ### 👩‍💼 Admin Mode
 
-1. Add, edit, and view patient, doctor, and staff information.  
-2. Manage ambulance services by adding or updating hospital ambulance details.
+1. Add doctor and support staff accounts, and view both lists.
+2. Add, delete and view hospital ambulance services.
 
 ### 🩺 Medical Staff Mode
 
-1. Maintain personal patient lists — each doctor can view and add patients unique to their account.  Automatically generates unique IDs for new patients.  
-2. Search and track patient history by ID.  
-3. Add additional notes on patient history and **generate prescriptions as PDF**.  
+1. Maintain a personal patient list: each doctor sees only their own patients, sorted by name or date.
+2. Search patients by contact number.
+3. Write clinical notes and **generate a prescription PDF** in `Patients/<patient ID>/`.
 4. View scheduled appointments.
 
 ### 🧑‍🔧 Support Staff Mode
 
-1. Access and manage the list of ambulances assigned to the hospital.  
-2. Book or unbook ambulance services.  
-3. View and manage lab tests, and compute total cabin and lab bills.  
-4. Handle appointment bookings and cancellations for doctors and medical staff.  
-5. Access the complete billing history of any patient.
+1. View, book and unbook ambulances.
+2. Book lab tests and calculate lab and cabin bills.
+3. Book, view and clear (today's) appointments for a doctor.
+4. View billing history.
 
-### 🧠 Overall Highlights
+---
 
-✅ Persistent file-based data storage  
-✅ SHA256-based password system  
-✅ Simple text-based interface  
-✅ Modular code organization (easy to extend and maintain)
+## 🗂️ Project Layout
 
---- 
+```
+src/            application code
+  main.c        login screen
+  menus.c       menu for each role
+  auth.c        login, passwords, accounts
+  staff.c       doctor and support staff records
+  patients.c    patient lists
+  appointments.c
+  ambulance.c
+  billing.c     lab tests, cabins, billing history
+  notes.c       prescription PDFs
+  storage.c     shared CSV and text file helpers
+  ui.c          all console input and output helpers
+third_party/    pdfgen (public domain) and SHA-256
+```
+
+Data files are read from and written to the working directory, so run the program from the project root.
+
+Passwords are stored as SHA-256 hashes (unsalted), which is suitable for coursework only.
+
+---
 
 ## 🚀 How to Run
 
-### 🧩 Step 1: Clone the Repository
+### Code::Blocks (Windows)
 
-Open your terminal or command prompt and run the following command:
+1. Clone the repository: `git clone https://github.com/Loona6/MedFiles.git`
+2. Open **`MedFiles.cbp`**.
+3. Press **F9** (Build and Run).
 
-`git clone https://github.com/Loona6/MedFiles.git
+### Terminal
 
-### 🧩 Step 2: Open the Project in Code::Blocks
+With GCC and Make:
 
-1. Launch **Code::Blocks**.
-2. Click **File → Open**.
-3. Browse to the cloned folder and select **`MedFiles.cbp`**.
+```
+make
+./medfiles
+```
 
-### 🧩 Step 3: Build and Run the Project
+On Windows without Make:
 
-- Press **F9** or click **Build and Run** in Code::Blocks.
-- The program will compile and execute within the IDE.
-
-### ⚙️ _Optional: Run via Terminal (without Code::Blocks)_
-
-If you prefer using the terminal or another compiler:
-`g++ main.cpp -o MedFiles ./MedFiles`
+```
+gcc -Ithird_party src/*.c third_party/*.c -o medfiles.exe
+```
 
 ---
 
